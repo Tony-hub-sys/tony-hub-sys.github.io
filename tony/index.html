@@ -1,1 +1,259 @@
-D:\My Apps\tony\download_page\index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tony - Offline Survival App</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0F1A12;
+    color: #E8F5E9;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1B4332 0%, #0a1a0e 100%);
+    padding: 60px 20px 40px;
+    text-align: center;
+    border-bottom: 2px solid #D4A017;
+  }
+  .logo {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #1e5c3a, #0a1a0e);
+    border-radius: 28px;
+    border: 3px solid #D4A017;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    font-weight: 900;
+    color: #D4A017;
+    letter-spacing: -4px;
+  }
+  h1 {
+    font-size: 48px;
+    font-weight: 900;
+    letter-spacing: 8px;
+    color: #D4A017;
+    text-shadow: 0 0 30px rgba(212,160,23,0.3);
+  }
+  .subtitle {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #81C784;
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+  .badge-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(212,160,23,0.1);
+    border: 1px solid rgba(212,160,23,0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #D4A017;
+    letter-spacing: 1px;
+  }
+  .download-section {
+    text-align: center;
+    padding: 50px 20px;
+  }
+  .download-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #D4A017, #b8860b);
+    color: #0F1A12;
+    text-decoration: none;
+    padding: 20px 48px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(212,160,23,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .download-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(212,160,23,0.6);
+  }
+  .file-info {
+    margin-top: 16px;
+    color: #81C784;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .install-steps {
+    background: #1A2E1D;
+    border: 1px solid #2d4a30;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 500px;
+    margin: 32px auto 0;
+    text-align: left;
+  }
+  .install-steps h3 {
+    color: #D4A017;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: #D4A017;
+    color: #0F1A12;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step p { font-size: 14px; color: #B0BEC5; line-height: 1.5; }
+  .step p strong { color: #E8F5E9; }
+  .modules {
+    padding: 20px 20px 50px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .modules h2 {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #D4A017;
+    margin-bottom: 28px;
+    text-transform: uppercase;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .module {
+    background: #1A2E1D;
+    border: 1px solid #2d4a30;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .module-icon { font-size: 28px; margin-bottom: 10px; }
+  .module h3 { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: #D4A017; margin-bottom: 6px; }
+  .module p { font-size: 12px; color: #81C784; line-height: 1.5; }
+  footer {
+    text-align: center;
+    padding: 24px;
+    border-top: 1px solid #2d4a30;
+    color: #546E7A;
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo">T</div>
+  <h1>TONY</h1>
+  <p class="subtitle">Offline Survival System</p>
+  <div class="badge-row">
+    <span class="badge">NO INTERNET</span>
+    <span class="badge">NO ADS</span>
+    <span class="badge">100% FREE</span>
+    <span class="badge">ANDROID</span>
+  </div>
+</div>
+
+<div class="download-section">
+  <a class="download-btn" href="https://files.catbox.moe/yinqq5.apk" download="Tony-Offline-Survival.apk">
+    ⬇ DOWNLOAD APK
+  </a>
+  <p class="file-info">Version 1.0.1 &nbsp;•&nbsp; 51 MB &nbsp;•&nbsp; Android 7.0+</p>
+  <div class="install-steps">
+    <h3>HOW TO INSTALL</h3>
+    <div class="step">
+      <div class="step-num">1</div>
+      <p>Tap the download button above and save the file to your phone.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <p>Open your phone <strong>Settings → Security</strong> and enable <strong>"Install from unknown sources"</strong> (or "Allow from this source").</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <p>Open your <strong>Downloads folder</strong> and tap the APK file to install.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <p>Tap <strong>Install</strong> → open Tony → all features work instantly, no setup needed.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modules">
+  <h2>8 Fully Offline Modules</h2>
+  <div class="grid">
+    <div class="module">
+      <div class="module-icon">🗺</div>
+      <h3>MAP + GPS</h3>
+      <p>Load .mbtiles file for offline maps. GPS works from satellites only.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">📡</div>
+      <h3>MESH CHAT</h3>
+      <p>Send messages via Bluetooth & Wi-Fi Direct. No internet, no towers.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">🩺</div>
+      <h3>FIRST AID</h3>
+      <p>16 critical topics: CPR, bleeding, stroke, burns, snake bite and more.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">🌿</div>
+      <h3>SURVIVAL GUIDE</h3>
+      <p>Water, fire, shelter, food, navigation, signaling and improvised tools.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">🆘</div>
+      <h3>SOS BEACON</h3>
+      <p>Broadcast GPS coordinates via Bluetooth mesh every 30 seconds.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">🔒</div>
+      <h3>DOCUMENT VAULT</h3>
+      <p>AES-256 encrypted storage for IDs, passports and medical info.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">📻</div>
+      <h3>RADIO FREQUENCIES</h3>
+      <p>Emergency, maritime, aviation and ham radio frequency reference.</p>
+    </div>
+    <div class="module">
+      <div class="module-icon">🌐</div>
+      <h3>TRANSLATION</h3>
+      <p>Survival phrases in 10 languages with pronunciation guides.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  TONY — Built by Egyptos Centre, Matrouh, Egypt &nbsp;•&nbsp; Free forever &nbsp;•&nbsp; No ads &nbsp;•&nbsp; No tracking
+</footer>
+
+</body>
+</html>
