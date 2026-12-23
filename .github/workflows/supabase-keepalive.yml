@@ -1,0 +1,116 @@
+name: Supabase keepalive
+
+# WHY THIS EXISTS
+# ---------------
+# The chess-arena Supabase project is on the Free plan. Supabase pauses Free
+# plan projects that do not receive "sufficient user database activity over the
+# past week". When a project is paused its hostname stops resolving, so the
+# Android app fails at signup with:
+#
+#   AuthRetryableFetchException: Failed host lookup:
+#   'pkkcsukipielhbkzooqr.supabase.co' (errno = 7)
+#
+# That is exactly what happened: the project paused around 12 Sep 2026 and was
+# only resumed on 23 Dec 2026. Chess Arena went to production on 2 Oct 2026 —
+# three weeks AFTER the backend was already down. Every single install in that
+# window hit a dead backend on the first screen.
+#
+# HOW IT WORKS
+# ------------
+# Supabase's docs say "typically a few user requests to the database each day
+# over the previous week is enough". So this runs DAILY and makes THREE real
+# reads, spaced out.
+#
+# It reads a table through PostgREST on purpose. Do NOT "simplify" this to hit
+# /auth/v1/health instead — health endpoints may not touch Postgres at all, and
+# it is database activity that Supabase measures.
+#
+# The table is public.keepalive: one row, two columns, created 23 Dec 2026 with
+# an RLS policy that lets anon SELECT it and nothing else. It holds no data.
+#
+# THE MONDAY COMMIT IS NOT COSMETIC
+# ---------------------------------
+# GitHub disables scheduled workflows in a repository after 60 days without
+# repository activity. Without the weekly commit this file would quietly switch
+# itself off after two months and the project would pause again — the same
+# failure, just slower to notice.
+
+on:
+  schedule:
+    # 06:43 UTC daily. Deliberately off the hour: scheduled jobs set to :00 are
+    # queued behind everyone else's and get delayed or skipped under load.
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the database three times
+        env:
+          SUPABASE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${SUPABASE_KEY:-}" ]; then
+            echo "::error::The SUPABASE_PUBLISHABLE_KEY secret is missing. Set it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+          URL="https://pkkcsukipielhbkzooqr.supabase.co/rest/v1/keepalive?select=id&limit=1"
+
+          for attempt in 1 2 3; do
+            code=$(curl -sS \
+              --retry 3 --retry-delay 5 --retry-connrefused \
+              --max-time 30 \
+              -o /tmp/keepalive-body.json -w '%{http_code}' \
+              -H "apikey: ${SUPABASE_KEY}" \
+              -H "Authorization: Bearer ${SUPABASE_KEY}" \
+              "${URL}")
+
+            echo "request ${attempt} -> HTTP ${code}"
+            cat /tmp/keepalive-body.json || true
+            echo
+
+            if [ "${code}" != "200" ]; then
+              echo "::error::Supabase returned HTTP ${code}. The project may be paused, the key may be wrong, or the RLS policy on public.keepalive may have been removed."
+              exit 1
+            fi
+
+            if [ "${attempt}" != "3" ]; then
+              sleep 20
+            fi
+          done
+
+          echo "All three reads returned 200 — the database is awake."
+
+      - name: Keep this repository active so GitHub does not disable the schedule
+        if: github.event_name == 'schedule'
+        run: |
+          set -euo pipefail
+
+          # Only on Mondays. Once a week is well inside GitHub's 60-day window
+          # and keeps the commit history readable.
+          if [ "$(date -u +%u)" != "1" ]; then
+            echo "Not Monday. Nothing to commit."
+            exit 0
+          fi
+
+          mkdir -p .keepalive
+          date -u +'%Y-%m-%dT%H:%M:%SZ' > .keepalive/last-run.txt
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .keepalive/last-run.txt
+
+          if git diff --staged --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m 'chore: supabase keepalive heartbeat'
+            git push
+          fi
