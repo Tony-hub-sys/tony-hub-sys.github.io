@@ -49,7 +49,10 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # v5, not v4: v4 runs on Node 20, which GitHub has deprecated and will
+      # eventually stop running. v4 would fail silently one day, long after
+      # anyone is watching this workflow.
+      - uses: actions/checkout@v5
 
       - name: Read the database three times
         env:
